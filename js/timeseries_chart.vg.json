@@ -1,0 +1,63 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text":"BMI Changes Over Time: Men vs Women",
+    "fontSize": 20
+  }, 
+  "width": "container",
+  "height": 350,
+  "background": null,
+  "autosize": { "type": "fit", "contains": "padding", "resize": true },
+
+  "params": [
+  { "name": "yearParam", "value": 2022 },
+  { "name": "sexParam", "value": "Women" },
+  { "name": "bmiParam", "value": "Obese1" },
+  { "name": "countryParam", "value": "Australia" }
+],
+
+  "data": {"url": "data/obesity_dataset.csv", "format": {"type": "csv"}},
+
+  "transform": [
+  {"filter": "datum.name == countryParam"},
+  {"calculate": "bmiParam", "as": "BMI_Category"},
+  {"filter": "toNumber(datum.Year) >= 1990 && toNumber(datum.Year) <= 2022"},
+  {"calculate": "replace(datum[bmiParam], '%', '')", "as": "raw_text"},
+  {"calculate": "toNumber(datum.raw_text)", "as": "raw_num"},
+  {"calculate": "datum.raw_num > 1 ? datum.raw_num/100 : datum.raw_num", "as": "value"},
+  {"filter": "isFinite(toNumber(datum.Year)) && isFinite(datum.value)"}
+],
+
+  "mark": {"type": "line", "point": true, "interpolate": "monotone"},
+
+  "encoding": {
+    "x": {
+      "field": "Year",
+      "type": "quantitative",
+      "title": "Year",
+      "axis": {"format": "d"}
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "axis": {"format": ".0%"},
+      "title": "Rate (%)"
+    },
+    "color": {
+    "field": "Sex",
+    "type": "nominal",
+    "title": "Sex",
+    "scale": {
+    "domain": ["Women", "Men"],         
+    "range":  ["#d62728", "#1f77b4"]
+    }
+  },
+    "tooltip": [
+      {"field": "name", "title": "Country"},
+      {"field": "Sex", "title": "Sex"},
+      {"field": "Year", "type": "quantitative", "title": "Year", "format": "d"},
+      {"field": "value", "title": "Rate", "format": ".1%"},
+      {"field": "BMI_Category", "title": "BMI Category"}
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Adult BMI & Obesity Trends (1990–2022)</title>
+
+  <!-- Vega libs -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.22.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.5.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.21.0"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+
+</head>
+<body>
+
+
+
+  <main class="wrap">
+    <section class="grid">
+      <!-- Title -->
+      <div class="title">
+        <h1>Adult BMI &amp; Obesity Trends (1990–2022)</h1>
+      </div>
+
+      <!-- MAP CARD (map + callouts inside) -->
+      <div class="controls" id="global-controls">
+      <label>Year:
+        <select id="yearParam"></select>
+      </label>
+      <label>Sex:
+        <select id="sexParam">
+          <option>Women</option>
+          <option>Men</option>
+        </select>
+      </label>
+      <label>BMI Category:
+        <select id="bmiParam">
+          <option>Underweight</option><option>Healthy1</option><option>Healthy2</option>
+          <option>Overweight</option><option>Obese1</option><option>Obese2</option><option>Obese3</option>
+        </select>
+      </label>
+      <label>Country:
+        <input id="countryParam" size="10" placeholder="e.g., Australia" />
+      </label>
+    </div>
+
+      <div class="card map">
+        <div class="map-top">
+          <div id="map" class="viz"></div>
+          <p>Australia has one of the highest rates of overweight and obesity in the developed world, above the average for countries that are members of the Organisation for Economic Cooperation and Development (OECD).</p>
+        </div>
+
+        <div class="map-callouts">
+          <div class="card callout">
+            <h2>How to use</h2>
+            <p>Use the dropdowns on the controls bar to switch Year, Sex, BMI Category, and Country. Hover to view exact values.</p>
+          </div>
+          <div class="card callout">
+            <h2>Color scales</h2>
+            <p>The world map &amp; pie chart use a 7-step red scale where darker colour corresponds to higher percentage. The line graph &amp; bar chart use red/blue for Women/Men.</p>
+          </div>
+          <div class="card callout">
+            <h2>Data scope</h2>
+            <p>1990–2022 data, adults only. Rates are given as percentages of population aged 15 years and oldler.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: Legend (top), Pie (below) -->
+      <aside class="card legend">
+        <h2>Legend</h2>
+        <table class="bmi-table">
+          <tbody>
+            <tr><td>Underweight:</td><td>BMI &lt; 18.5</td></tr>
+            <tr><td>Healthy1:</td><td>18.5 &le; BMI &lt; 20</td></tr>
+            <tr><td>Healthy2:</td><td>20 &le; BMI &lt; 25</td></tr>
+            <tr><td>Overweight:</td><td>25 &le; BMI &lt; 30</td></tr>
+            <tr><td>Obese1:</td><td>30 &le; BMI &lt; 35</td></tr>
+            <tr><td>Obese2:</td><td>35 &le; BMI &lt; 40</td></tr>
+            <tr><td>Obese3:</td><td>BMI &ge; 40</td></tr>
+          </tbody>
+        </table>
+        <br>
+        <h2>Definition</h2>
+        <p>Overweight or obese population is the share of the population with excessive weight presenting health risks because of the high proportion of body fat.
+        The most frequently used measure is based on the body mass index (BMI), which is a single number that evaluates an individual's weight in relation to height (weight/height², with weight in kilograms and height in metres).</p>
+        <p><small>https://www.oecd.org/en/data/indicators/overweight-or-obese-population</small></p>
+      </aside>
+
+      <div class="card pie">
+        <div id="pie" class="viz"></div>
+      </div>
+
+      <!-- Bottom row: TS and Bar-->
+      <div class="card ts">
+        <div id="ts" class="viz"></div>
+        <p>In 2022, 2.5 billion adults were overweight, including over 890 million adults who were living with obesity. This corresponds to 43% of adults (43% of men and 44% of women) who were overweight; an increase from 1990, when 25% of adults were overweight. Prevalence of overweight varied by region, from 31% in the WHO South-East Asia Region and the African Region to 67% in the Region of the Americas.</p>
+        <p><small>https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight</small></p>
+      </div>
+      <div class="card bar">
+        <div id="bars" class="viz"></div>
+        <p>Around seven in 10 (71.2%) Australian men were living with overweight or obesity in 2022, compared with 60.5% of women. More men (38.6%) than women (29.6%) were in the overweight category. Similar proportions of men (32.5%) and women (30.9%) were living with obesity.</p>
+        <p><small>https://www.obesityevidencehub.org.au/collections/trends/adults-australia</small></p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2025 BMI Explorer • Built with Vega-Lite • Data: https://data.worldobesity.org/rankings/</div>
+    </footer>
+  </main>
+
+  <!-- Embeds -->
+<script src="js/app.js"></script>
+
+
+</body>
+</html>

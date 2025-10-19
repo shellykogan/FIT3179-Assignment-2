@@ -1,0 +1,89 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": null,
+  "title": {
+    "text": "Adult BMI dispositions by Country",
+    "fontSize": 20,
+    "subtitleFontSize": 15,
+    "anchor":"middle"
+  },
+
+  "width": "container",
+  "height": 400,
+  "autosize": { "type": "fit", "contains": "padding", "resize": true },
+  "projection": {"type": "equalEarth"},
+
+  "params": [
+  { "name": "yearParam", "value": 2022 },
+  { "name": "sexParam", "value": "Women" },
+  { "name": "bmiParam", "value": "Obese1" },
+  { "name": "countryParam", "value": "Australia" }
+],
+
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/FIT3179/Vega-Lite/main/7_others/oceans.topojson",
+        "format": {"type": "topojson", "feature": "oceans"}
+      },
+      "mark": {"type": "geoshape", "fill": "skyblue"}
+    },
+
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/FIT3179/Vega-Lite/main/3_choropleth_map/js/ne_110m_admin_0_countries.topojson",
+        "format": {"type": "topojson", "feature": "ne_110m_admin_0_countries"}
+      },
+      "mark": {"type": "geoshape", "fill": "#e9f1f7", "stroke": "white"}
+    },
+
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/FIT3179/Vega-Lite/main/2_symbol_map/js/WorldMapWithGraticules.topojson",
+        "format": {"type": "topojson", "feature": "ne_110m_graticules_30"}
+      },
+      "mark": {"type": "geoshape", "fill": null, "stroke": "lightgray"}
+    },
+      
+    {
+      "data": {"url": "data/obesity_dataset.csv", "format": {"type": "csv"}},
+      "transform": [
+        {"filter": "datum.Sex == sexParam && datum.Year == yearParam"},
+        { "calculate": "toNumber(datum[bmiParam])", "as": "bmi_value" },
+        { "calculate": "bmiParam", "as": "bmi_category" },
+        {
+          "lookup": "name",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/FIT3179/Vega-Lite/main/3_choropleth_map/js/ne_110m_admin_0_countries.topojson",
+              "format": {"type": "topojson", "feature": "ne_110m_admin_0_countries"}
+            },
+            "key": "properties.NAME"
+          },
+          "as": "geo"
+        }
+      ],
+      "mark": {"type": "geoshape", "stroke": "white"},
+      "encoding": {
+        "shape": {"field": "geo", "type": "geojson"},
+        "color": {
+          "field": "bmi_value",
+          "type": "quantitative",
+          "scale": {
+            "type": "threshold",
+            "domain": [0.10, 0.20, 0.30, 0.40],
+            "range": ["#fee5d9", "#fcae91", "#fb6a4a", "#de2d26", "#a50f15"]
+          },
+          "legend": {"format": ".0%", "title": "Population (%)"}
+        },
+        "tooltip": [
+          {"field": "name", "title": "Country"},
+          {"field": "Sex", "title": "Sex"},
+          {"field": "Year", "title": "Year"},
+          {"field": "bmi_category", "title": "Category"},
+          {"field": "bmi_value", "title": "Population (%)", "format": ".1%"}
+        ]
+      }
+    }
+  ]
+}

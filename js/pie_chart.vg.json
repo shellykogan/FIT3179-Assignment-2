@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "BMI Category Composition",
+    "fontSize": 20
+  },
+  "width": "container",
+  "height": 340,
+  "background": null,
+  "autosize": { "type": "fit", "contains": "padding", "resize": true },
+  "params": [
+  { "name": "yearParam", "value": 2022 },
+  { "name": "sexParam", "value": "Women" },
+  { "name": "bmiParam", "value": "Obese1" },
+  { "name": "countryParam", "value": "Australia" }
+],
+
+  "data": {"url": "data/obesity_dataset.csv", "format": {"type": "csv"}},
+
+  "transform": [
+    {"filter": "datum.Sex == sexParam && datum.Year == yearParam && datum.name == countryParam"},
+
+    {
+      "fold": ["Underweight","Healthy1","Healthy2","Overweight","Obese1","Obese2","Obese3"],
+      "as": ["BMI_Category", "raw_value"]
+    },
+
+    {"calculate": "toNumber(datum.raw_value)", "as": "value"},
+
+    {"calculate": "isValid(datum.value) ? datum.value : 0", "as": "value"}
+  ],
+
+  "mark": {"type": "arc", "innerRadius": 80},
+
+  "encoding": {
+    "theta": {"field": "value", "type": "quantitative"},
+    "color": {
+      "field": "BMI_Category",
+      "type": "nominal",
+      "sort": ["Underweight","Healthy1","Healthy2","Overweight","Obese1","Obese2","Obese3"],
+      "scale": {
+      "range": ["#fff5f0","#fee0d2","#fcbba1","#fc9272","#fb6a4a","#de2d26","#a50f15"]},
+      "title": "BMI Category"
+    },
+    "tooltip": [
+      {"field": "name", "title": "Country"},
+      {"field": "Sex", "title": "Sex"},
+      {"field": "Year", "title": "Year"},
+      {"field": "BMI_Category", "title": "Category"},
+      {"field": "value", "title": "Share", "format": ".1%"}
+    ]
+  }
+}

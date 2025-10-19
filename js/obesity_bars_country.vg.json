@@ -1,0 +1,70 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Male vs Female BMI Distribution",
+    "fontSize": 20
+  },
+  "width": "container",
+  "height": 350,
+  "background": null,
+  "autosize": { "type": "fit", "contains": "padding", "resize": true },
+
+  "params": [
+  { "name": "yearParam", "value": 2022 },
+  { "name": "sexParam", "value": "Women" },
+  { "name": "bmiParam", "value": "Obese1" },
+  { "name": "countryParam", "value": "Australia" }
+],
+
+  "data": {"url": "data/obesity_dataset.csv", "format": {"type": "csv"}},
+
+  "transform": [
+    {"filter": "toNumber(datum.Year) == yearParam && datum.name == countryParam"},
+
+    {
+      "fold": ["Underweight","Healthy1","Healthy2","Overweight","Obese1","Obese2","Obese3"],
+      "as": ["BMI_Category", "raw_value"]
+    },
+
+    {"calculate": "replace(datum.raw_value, '%', '')", "as": "raw_text"},
+    {"calculate": "toNumber(datum.raw_text)", "as": "raw_num"},
+    {"calculate": "datum.raw_num > 1 ? datum.raw_num/100 : datum.raw_num", "as": "value"},
+
+    {"calculate": "datum.Sex == 'Men' ? -datum.value : datum.value", "as": "side_value"},
+
+    {"calculate": "datum.Sex", "as": "sex_label"}
+  ],
+
+  "mark": {"type": "bar"},
+
+  "encoding": {
+    "y": {
+      "field": "BMI_Category",
+      "type": "nominal",
+      "sort": ["Underweight","Healthy1","Healthy2","Overweight","Obese1","Obese2","Obese3"],
+      "title": "BMI Category"
+    },
+    "x": {
+      "field": "side_value",
+      "type": "quantitative",
+      "title": "Share",
+      "axis": {
+        "labelExpr": "format(abs(datum.value), '.0%')",
+        "title": "Share (%)"
+      }
+    },
+    "color": {
+      "field": "sex_label",
+      "type": "nominal",
+      "title": "Sex",
+      "scale": {"domain": ["Women","Men"], "range": ["#d62728","#1f77b4"]}
+    },
+    "tooltip": [
+      {"field": "name", "title": "Country"},
+      {"field": "Year", "title": "Year"},
+      {"field": "BMI_Category", "title": "Category"},
+      {"field": "sex_label", "title": "Sex"},
+      {"field": "value", "title": "Share", "format": ".1%"}
+    ]
+  }
+}
